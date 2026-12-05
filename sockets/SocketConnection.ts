@@ -53,7 +53,7 @@ export class ReachSocketConnection<T> {
     this.socketConnection.emit(event, args);
   }
 
-  public on(event: string, fn: (...args: any[]) => void) {
+  public on(event: string, fn: (...args: any[]) => void): Socket {
     return this.socketConnection.on(event, (id, ...args) => {
       if (this.matchSocketId(id)) return;
       fn(event, id, ...args);
@@ -69,7 +69,8 @@ export class ReachSocketConnection<T> {
 
   private init() {
     this.socketConnection.on('connect', () => {
-      this.service.addSocket(this.socketConnection.id);
+      const socketId = this.socketConnection.id;
+      if (socketId) this.service.addSocket(socketId);
     });
     this.socketConnection.once('connect', () => {
       this.socketConnection.onAny((event, id, ...broadcast: T[]) => {
@@ -83,7 +84,8 @@ export class ReachSocketConnection<T> {
     });
 
     this.socketConnection.on('disconnect', () => {
-      this.service.deleteSocket(this.socketConnection.id);
+      const socketId = this.socketConnection.id;
+      if (socketId) this.service.deleteSocket(socketId);
     });
 
     this.socketConnection.on('error', (e: any) => {
@@ -101,7 +103,8 @@ export class ReachSocketConnection<T> {
   }
 
   private matchSocketId(id: string | unknown) {
-    return typeof id === 'string' && id.split(' ').includes(this.socketConnection.id);
+    const socketId = this.socketConnection.id;
+    return typeof id === 'string' && socketId !== undefined && id.split(' ').includes(socketId);
   }
 }
 

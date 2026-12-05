@@ -20,7 +20,7 @@ export interface IUseFieldProps {
   disableAutoSave?: boolean;
 }
 
-export function useField<T extends object, K extends keyof T, E, P>(
+export function useField<T extends object, K extends keyof T, E, P extends {}>(
   crud: IUseFieldRet<T, E, P>,
   key: K,
   props: IUseFieldProps = {}
@@ -36,12 +36,11 @@ export function useField<T extends object, K extends keyof T, E, P>(
   });
   const field = useMemo(() => {
     if (!schema[key as keyof T]) {
-      throw new Error(`useField was used with edit field that was not defined. Add ${key} to field object`);
+      throw new Error(`useField was used with edit field that was not defined. Add ${String(key)} to field object`);
     }
-    const id = `${data[idKey]}-${key}`;
+    const id = `${data[idKey]}-${String(key)}`;
     const edited = ref.current !== state.value;
-    // @ts-ignore
-    return { ...schema[key]!, key, id, edited, value: state.value };
+    return { ...schema[key]!, key, id, edited, value: state.value } as IUseFieldValueRet<T[K], K> & P;
   }, [state.value, key, idKey]);
 
   const _id = data[idKey];
@@ -52,7 +51,8 @@ export function useField<T extends object, K extends keyof T, E, P>(
         await reach.api(`${path}/${_id}`, { method: 'PATCH', body: { [key]: v } });
         ref.current = v;
         setState((s) => ({ ...s, busy: false, value: v }));
-      } catch (error) {
+      } catch (e) {
+        const error = e as E;
         setState((s) => ({ ...s, busy: false, error }));
       }
     },

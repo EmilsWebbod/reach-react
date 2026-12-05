@@ -67,9 +67,9 @@ export function useFields<T extends object, E, P extends {}, RET = T>(
   const getField = useCallback(
     <K extends keyof T>(key: K) => {
       if (!schema[key]) {
-        throw new Error(`useField was used with edit field that was not defined. Add ${key} to field object`);
+        throw new Error(`useField was used with edit field that was not defined. Add ${String(key)} to field object`);
       }
-      const id = `${state.data[idKey]}-${key}`;
+      const id = `${state.data[idKey]}-${String(key)}`;
       const edited = Boolean(state.edited[key]);
       const meta = state.meta[key];
       return { ...schema[key]!, key, id, edited, value: state.data[key], meta } as IUseFieldValueRet<T[K], K> & P;

@@ -109,7 +109,8 @@ export function useCrud<T extends object, E = any, RET = T>(
         const data = await reach.api<T>(apiPath, { ...opts, method });
         ref.current = getNewState(path, { ...ref.current.data, ...data });
         setState(ref.current);
-      } catch (error) {
+      } catch (e) {
+        const error = e as E;
         ref.current.busy = false;
         ref.current.error = error;
         setState((s) => ({ ...s, busy: false, error }));
@@ -164,7 +165,8 @@ export function useCrud<T extends object, E = any, RET = T>(
           setState(ref.current);
         }
         return data as RET;
-      } catch (error) {
+      } catch (e) {
+        const error = e as E;
         setState((s) => ({ ...s, busy: false, error }));
         ref.current.busy = false;
         ref.current.error = error;

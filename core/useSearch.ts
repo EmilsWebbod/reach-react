@@ -128,8 +128,8 @@ export function useSearch<T, E = any, RES = T[]>(
         const newState = getNewStateFromResponse<T, E, RES>(response, json, querySkip, query, countHeader);
         const toNewItems = (s: IUseSearchState<T, E, RES>, items: T[]) =>
           items ? (paginate && paginationMode === 'client' ? [...s.items, ...items] : items) : s.items;
-        if (searchNextKey && searchNextKey in json) {
-          searchNext.current = String(json[searchNextKey]);
+        if (searchNextKey && json && typeof json === 'object' && searchNextKey in json) {
+          searchNext.current = String((json as Record<string, unknown>)[String(searchNextKey)]);
         }
 
         if (typeof responseToData === 'function') {

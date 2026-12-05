@@ -5,24 +5,21 @@
   "main": "./index.js",
   "types": "./index.d.ts",
   "scripts": {
-    "dev": "yarn build:watch",
-    "start": "yarn build:watch",
+    "dev": "pnpm build:watch",
+    "start": "pnpm build:watch",
     "build": "tsc --incremental",
     "build:watch": "tsc --watch --incremental",
-    "lint": "tslint --project \"./tsconfig.json\"",
+    "prepublish": "pnpm build",
     "postversion": "git push && git push --tags",
-    "prepublish": "npm run build",
-    "preversion": "npm run build"
+    "preversion": "pnpm build"
   },
   "devDependencies": {
     "@types/react": "^18.0.24",
     "@types/uuid": "^8.3.1",
-    "husky": "^8.0.1",
-    "lint-staged": "^13.0.3",
     "prettier": "^2.7.1",
     "react": "^18.2.0",
     "socket.io-client": "^4.3.2",
-    "typescript": "^4.2.4"
+    "typescript": "^4.9.5"
   },
   "peerDependencies": {
     "react": ">=17.0.0",
@@ -51,8 +48,16 @@
     "url": "https://github.com/EmilsWebbod/reach-react/issues"
   },
   "homepage": "https://github.com/EmilsWebbod/reach-react#readme",
-  "lint-staged": {
-    "**/*": "prettier --write --ignore-unknown"
-  },
-  "packageManager": "yarn@1.22.19+sha1.4ba7fc5c6e704fce2066ecbfb0b0d8976fe62447"
+  "packageManager": "pnpm@12.18.0+sha512.9d7882d5dc82147ecfc4e062aa34834e0ad0296710a1837a1115ae012127d36b7109e321ac1598a1dd0a65597681b1e99917e12ed0d749eae91187943363beb3",
+  "files": [
+    "index.js",
+    "index.d.ts",
+    "core/**/*.js",
+    "core/**/*.d.ts",
+    "sockets/**/*.js",
+    "sockets/**/*.d.ts"
+  ],
+  "engines": {
+    "node": "24.22.3"
+  }
 }

@@ -14,6 +14,5 @@ src/
 *.js
 *.d.ts
 
-yarn-error.log
 tsconfig.tsbuildinfo
 winpty.exe.stackdump
