@@ -1,7 +1,7 @@
 import { useContext, useMemo, useCallback } from 'react';
-import { useSearch, IUseSearchProps, IUseSearchRet } from '../core';
-import { useSocketNamespace } from './useSocketNamespace';
-import { ReachNamespaceContext } from './ReachNamespaceContext';
+import { useSearch, IUseSearchProps, IUseSearchRet } from '../core/index.js';
+import { useSocketNamespace } from './useSocketNamespace.js';
+import { ReachNamespaceContext } from './ReachNamespaceContext.js';
 
 type SocketActions = 'POST' | 'PATCH' | 'DELETE';
 

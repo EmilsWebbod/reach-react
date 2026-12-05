@@ -1,7 +1,7 @@
 import { Dispatch, SetStateAction, useCallback, useContext, useEffect, useMemo, useRef, useState } from 'react';
 import { IReachOptions, Reach } from '@ewb/reach';
-import type { IUseProps } from './types';
-import { ReachContext } from './ReachContext';
+import type { IUseProps } from './types.js';
+import { ReachContext } from './ReachContext.js';
 
 export interface IUseGetProps<T> extends Pick<IUseProps<T>, 'onGet' | 'onError'> {
   disableInit?: boolean;

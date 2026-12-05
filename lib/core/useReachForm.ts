@@ -1,6 +1,6 @@
 import { FormEvent, useCallback, useMemo } from 'react';
 import { IReachOptions } from '@ewb/reach';
-import { IUseReachProps, IUseReachState, useReach } from './useReach';
+import { IUseReachProps, IUseReachState, useReach } from './useReach.js';
 
 export type IUseReachFormOnSubmitFn<T> = (e: FormEvent<HTMLFormElement>) => Promise<T | null>;
 export type IUseReachFormGetIdAndBodyFn<T> = (data: Partial<T>) => IUseReachFormIdAndBody<T>;

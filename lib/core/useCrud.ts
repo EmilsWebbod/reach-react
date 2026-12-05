@@ -10,7 +10,7 @@ import {
   useState,
 } from 'react';
 import { IReachOptions, Reach } from '@ewb/reach';
-import { ReachContext } from './ReachContext';
+import { ReachContext } from './ReachContext.js';
 
 export interface IUseCrudProps<T extends object, RET = T> {
   idKey: keyof T;
@@ -22,6 +22,15 @@ export interface IUseCrudProps<T extends object, RET = T> {
   alwaysPatch?: boolean;
   alwaysPost?: boolean;
   forcePatch?: (keyof T)[];
+  /** Keys that are never sent in the body, on POST or PATCH. Wins over `forcePatch`. */
+  omitKeys?: (keyof T)[];
+  /** Runs last on the body of a POST or PATCH, after `omitKeys`. Return the body to send. */
+  parseBody?: (body: Partial<T>, info: IUseCrudParseBodyInfo) => Partial<T>;
+}
+
+export interface IUseCrudParseBodyInfo {
+  method: 'POST' | 'PATCH';
+  id?: unknown;
 }
 
 type IUseCrudMeta<T extends object> = {
@@ -144,10 +153,19 @@ export function useCrud<T extends object, E = any, RET = T>(
         }
 
         if (!props.alwaysPost && (id || props.alwaysPatch)) {
-          const body = getPatchData(state, props.forcePatch, key);
+          const edited = omitKeys(getPatchData(state, props.forcePatch, key), props.omitKeys);
+          // Only form-only keys were edited, so there is nothing to save.
+          if (id && Object.keys(edited).length === 0) {
+            ref.current.busy = false;
+            setState((s) => ({ ...s, busy: false }));
+            return null;
+          }
+          const body = props.parseBody ? props.parseBody(edited, { method: 'PATCH', id }) : edited;
           data = await reach.api<RET>(apiPath, { ...opts, method: 'PATCH', body });
         } else {
-          data = await reach.api<RET>(apiPath, { ...opts, method: 'POST', body: ref.current.data });
+          const created = omitKeys(ref.current.data, props.omitKeys);
+          const body = props.parseBody ? props.parseBody(created, { method: 'POST', id }) : created;
+          data = await reach.api<RET>(apiPath, { ...opts, method: 'POST', body });
         }
 
         if (queue.current.length > 0) {
@@ -183,6 +201,8 @@ export function useCrud<T extends object, E = any, RET = T>(
       props.alwaysPatch,
       props.alwaysPost,
       props.forcePatch,
+      props.omitKeys,
+      props.parseBody,
     ]
   );
 
@@ -251,11 +271,20 @@ export function useCrud<T extends object, E = any, RET = T>(
   }, [state, set, save, setData, actions, setState]);
 }
 
+function omitKeys<T extends object>(data: Partial<T>, keys?: (keyof T)[]): Partial<T> {
+  if (!keys || keys.length === 0) return data;
+  const body: Partial<T> = { ...data };
+  for (const key of keys) {
+    delete body[key];
+  }
+  return body;
+}
+
 function getPatchData<T extends object, E>(state: IUseCrudState<T, E>, forcePatch?: (keyof T)[], key?: keyof T) {
   if (key) {
-    return {
-      [key]: state.data[key],
-    };
+    const single: Partial<T> = {};
+    single[key] = state.data[key];
+    return single;
   }
   const patchData: Partial<T> = {};
   for (const key in state.edited) {

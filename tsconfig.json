@@ -1,13 +1,24 @@
 {
   "compilerOptions": {
-    "baseUrl": ".",
-    "target": "es6",
-    "lib": ["dom","es2019"],
-    "module": "commonjs",
+    "target": "ES2021",
+    "lib": [
+      "dom",
+      "es2019"
+    ],
+    "module": "ESNext",
     "declaration": true,
     "strict": true,
-    "jsx": "react"
+    "types": [],
+    "jsx": "react",
+    "outDir": "./dist",
+    "rootDir": "./lib",
+    "moduleResolution": "bundler"
   },
-  "include": ["index.ts", "core", "sockets"],
-  "exclude": ["node_modules"]
+  "include": [
+    "lib"
+  ],
+  "exclude": [
+    "node_modules",
+    "**/*.test.ts"
+  ]
 }

@@ -2,24 +2,60 @@
   "name": "@ewb/reach-react",
   "version": "0.6.29",
   "description": "React Resource and Fetch stuff",
-  "main": "./index.js",
-  "types": "./index.d.ts",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./sockets": {
+      "types": "./dist/sockets/index.d.ts",
+      "default": "./dist/sockets/index.js"
+    },
+    "./core/*.js": {
+      "types": "./dist/core/*.d.ts",
+      "default": "./dist/core/*.js"
+    },
+    "./core/*": {
+      "types": "./dist/core/*.d.ts",
+      "default": "./dist/core/*.js"
+    },
+    "./sockets/*.js": {
+      "types": "./dist/sockets/*.d.ts",
+      "default": "./dist/sockets/*.js"
+    },
+    "./sockets/*": {
+      "types": "./dist/sockets/*.d.ts",
+      "default": "./dist/sockets/*.js"
+    }
+  },
   "scripts": {
     "dev": "pnpm build:watch",
     "start": "pnpm build:watch",
-    "build": "tsc --incremental",
+    "build": "rm -rf dist && tsc --incremental",
     "build:watch": "tsc --watch --incremental",
-    "prepublish": "pnpm build",
+    "prepublish": "pnpm build && pnpm typecheck:test && pnpm test:run",
     "postversion": "git push && git push --tags",
-    "preversion": "pnpm build"
+    "preversion": "pnpm build",
+    "test": "vitest",
+    "test:run": "vitest run",
+    "typecheck:test": "tsc -p tsconfig.test.json"
   },
   "devDependencies": {
+    "@testing-library/react": "^14.3.1",
+    "@types/node": "^24.19.4",
     "@types/react": "^18.0.24",
+    "@types/react-dom": "^18.3.7",
     "@types/uuid": "^8.3.1",
+    "jsdom": "^31.0.1",
     "prettier": "^2.7.1",
     "react": "^18.2.0",
+    "react-dom": "^18.3.1",
     "socket.io-client": "^4.3.2",
-    "typescript": "^4.9.5"
+    "typescript": "7.0.2",
+    "vitest": "^5.1.2"
   },
   "peerDependencies": {
     "react": ">=17.0.0",
@@ -50,12 +86,7 @@
   "homepage": "https://github.com/EmilsWebbod/reach-react#readme",
   "packageManager": "pnpm@12.18.0+sha512.9d7882d5dc82147ecfc4e062aa34834e0ad0296710a1837a1115ae012127d36b7109e321ac1598a1dd0a65597681b1e99917e12ed0d749eae91187943363beb3",
   "files": [
-    "index.js",
-    "index.d.ts",
-    "core/**/*.js",
-    "core/**/*.d.ts",
-    "sockets/**/*.js",
-    "sockets/**/*.d.ts"
+    "dist"
   ],
   "engines": {
     "node": "24.22.3"

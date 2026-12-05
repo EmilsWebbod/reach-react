@@ -1,6 +1,6 @@
 import {IReachOptions} from '@ewb/reach';
-import { useGet, IUseGetRet, IUseGetProps } from '../core';
-import { IUseSocketProps, userSocketPropsToParams, useSocketNamespace } from './useSocketNamespace';
+import { useGet, IUseGetRet, IUseGetProps } from '../core/index.js';
+import { IUseSocketProps, userSocketPropsToParams, useSocketNamespace } from './useSocketNamespace.js';
 
 export type IUseSocketGetProps<T> = IUseGetProps<T>;
 

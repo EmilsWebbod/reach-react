@@ -1,7 +1,7 @@
 import { useCallback, useContext, useEffect, useMemo, useRef, useState } from 'react';
 import { Reach } from '@ewb/reach';
-import { ReachContext } from './ReachContext';
-import { IUseFieldRet, IUseFieldValueRet } from './useFields';
+import { ReachContext } from './ReachContext.js';
+import { IUseFieldRet, IUseFieldValueRet } from './useFields.js';
 
 interface State<V, E> {
   error?: E;

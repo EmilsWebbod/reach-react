@@ -1,5 +1,5 @@
 import { useContext, useEffect } from 'react';
-import { ReachNamespaceContext } from './ReachNamespaceContext';
+import { ReachNamespaceContext } from './ReachNamespaceContext.js';
 
 export function useSocketEvent(event?: string, fn?: (...args: any[]) => void) {
   const socketConnection = useContext(ReachNamespaceContext);

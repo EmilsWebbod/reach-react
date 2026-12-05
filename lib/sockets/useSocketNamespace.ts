@@ -1,6 +1,6 @@
 import { useContext, useEffect, useRef } from 'react';
-import { ReachSocketConnection, SocketConnectionBroadcastFn, SocketConnectionFilterFn } from './SocketConnection';
-import { ReachSocketContext } from './ReachSocketContext';
+import { ReachSocketConnection, SocketConnectionBroadcastFn, SocketConnectionFilterFn } from './SocketConnection.js';
+import { ReachSocketContext } from './ReachSocketContext.js';
 
 export interface IUseSocketProps<T extends object, B extends any[]> {
   namespace: string | ((data: T) => string);

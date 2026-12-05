@@ -1,6 +1,6 @@
 import * as React from 'react';
-import { ReachSocketConnection, SocketConnectionBroadcastFn } from './SocketConnection';
-import { ReachSocketContext } from './ReachSocketContext';
+import { ReachSocketConnection, SocketConnectionBroadcastFn } from './SocketConnection.js';
+import { ReachSocketContext } from './ReachSocketContext.js';
 
 export const ReachNamespaceContext = React.createContext<ReachSocketConnection<any> | null>(null);
 

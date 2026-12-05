@@ -1,6 +1,6 @@
 import { IReachOptions, IReachQuery, Reach } from '@ewb/reach';
 import { useCallback, useContext, useEffect, useMemo, useRef, useState } from 'react';
-import { ReachContext } from './ReachContext';
+import { ReachContext } from './ReachContext.js';
 
 const SKIP = 0;
 const LIMIT = 10;

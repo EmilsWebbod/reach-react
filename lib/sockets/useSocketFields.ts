@@ -1,5 +1,5 @@
-import { IUseCrudProps, IUseFieldSchema, IUseFieldRet, useFields } from '../core';
-import { IUseSocketProps, userSocketPropsToParams, useSocketNamespace } from './useSocketNamespace';
+import { IUseCrudProps, IUseFieldSchema, IUseFieldRet, useFields } from '../core/index.js';
+import { IUseSocketProps, userSocketPropsToParams, useSocketNamespace } from './useSocketNamespace.js';
 
 export interface IUseSocketFieldsProps<T extends object, P extends object> {
   schema: IUseFieldSchema<T, P>;

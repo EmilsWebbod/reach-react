@@ -1,7 +1,7 @@
 import * as React from 'react';
 import { createContext, MutableRefObject, useCallback, useContext, useEffect, useMemo, useRef } from 'react';
-import { ReachSocketConnection, SocketConnectionOpts } from './SocketConnection';
-import { ReachContext } from '../core';
+import { ReachSocketConnection, SocketConnectionOpts } from './SocketConnection.js';
+import { ReachContext } from '../core/index.js';
 
 interface Props {
   url?: string;

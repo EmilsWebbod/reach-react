@@ -8,7 +8,7 @@ import {
   IUseCrudSetFn,
   IUseCrudState,
   useCrud,
-} from './useCrud';
+} from './useCrud.js';
 
 export type IUseFieldSchema<T extends object, P extends {}> = {
   [K in keyof T]?: IUseFieldValueIn<T[K]> & P;
@@ -20,6 +20,8 @@ export interface IUseFieldState<T extends object, E> extends Omit<IUseCrudState<
 
 export type IUseFieldValueIn<V> = {
   defaultValue: V;
+  /** The field is only used by the form. It is never sent in the body of a POST or PATCH. */
+  formOnly?: boolean;
 };
 export interface IUseFieldValueRet<V, K> extends IUseFieldValueIn<V> {
   id: string;
@@ -59,9 +61,18 @@ export function useFields<T extends object, E, P extends {}, RET = T>(
     return newData as T;
   }, [schema, data]);
 
+  const omitKeys = useMemo(() => {
+    const keys = new Set<keyof T>(props.omitKeys);
+    for (const key in schema) {
+      if (schema[key]?.formOnly) keys.add(key);
+    }
+    return Array.from(keys);
+  }, [schema, props.omitKeys]);
+
   const [state, setField, save, setData, actions, setState] = useCrud<T, E, RET>(path, defaultData, {
     disableAutoSave: false,
     ...props,
+    omitKeys,
   });
 
   const getField = useCallback(

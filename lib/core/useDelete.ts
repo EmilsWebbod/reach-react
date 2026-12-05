@@ -1,7 +1,7 @@
 import { Dispatch, SetStateAction, useCallback, useContext, useMemo, useState } from 'react';
 import { IReachOptions, Reach } from '@ewb/reach';
-import type { IUseProps } from './types';
-import { ReachContext } from './ReachContext';
+import type { IUseProps } from './types.js';
+import { ReachContext } from './ReachContext.js';
 
 export type IUseDeleteProps<T> = Pick<IUseProps<T>, 'onDelete' | 'onError'>;
 
