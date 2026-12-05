@@ -34,7 +34,7 @@
   "scripts": {
     "dev": "pnpm build:watch",
     "start": "pnpm build:watch",
-    "build": "rm -rf dist && tsc --incremental",
+    "build": "rm -rf dist && tsc",
     "build:watch": "tsc --watch --incremental",
     "prepublish": "pnpm build && pnpm typecheck:test && pnpm test:run",
     "postversion": "git push && git push --tags",
